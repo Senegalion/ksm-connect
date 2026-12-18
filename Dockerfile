@@ -23,7 +23,8 @@ COPY --from=frontend /frontend/dist ./src/main/resources/static
 RUN mvn -B -q -DskipTests package \
     && java -Djarmode=tools -jar target/ksm-connect.jar extract --destination target/application
 
-FROM eclipse-temurin:25-jre-alpine
+FROM eclipse-temurin:25-jre-alpine AS runtime
+RUN apk upgrade --no-cache
 RUN addgroup -S ksm && adduser -S -G ksm -H -s /sbin/nologin ksm
 WORKDIR /app
 COPY --from=agent --chown=ksm:ksm /agent/applicationinsights-agent.jar /app/agent/applicationinsights-agent.jar
