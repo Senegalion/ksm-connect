@@ -114,6 +114,7 @@ jobs:
           context: .
           load: true
           tags: ksm-connect:${{ github.sha }}
+          no-cache-filters: runtime
           cache-from: type=gha,scope=ksm-connect
           cache-to: type=gha,scope=ksm-connect,mode=max
       - name: Scan application image
