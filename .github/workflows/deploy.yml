@@ -49,6 +49,7 @@ jobs:
           tags: ${{ vars.ACR_LOGIN_SERVER }}/ksm-connect:${{ github.sha }}
           labels: org.opencontainers.image.revision=${{ github.sha }}
           provenance: false
+          no-cache-filters: runtime
           cache-from: type=gha,scope=ksm-connect
           cache-to: type=gha,scope=ksm-connect,mode=max
       - name: Scan image before publishing
