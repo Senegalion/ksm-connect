@@ -50,7 +50,7 @@ flowchart LR
 | Dependabot | Weekly grouped updates for Maven, npm and Actions | Repository |
 | Playwright + MockMvc tests | AuthN/AuthZ, IDOR, CSRF, brute force, XSS rendering, SQL-injection inputs | CI |
 
-Base images are not managed by Dependabot. They use floating patch tags (`25-jre-alpine`, `24-alpine`), so every build picks up OS patches, and Trivy fails the build if a fixable HIGH/CRITICAL CVE remains.
+Base images are not managed by Dependabot. They use floating patch tags (`25-jre-alpine`, `24-alpine`), and the `runtime` stage runs `apk upgrade` without layer caching (`no-cache-filters`), so every CI and release build picks up OS patches even before the base image is republished. Trivy fails the build if a fixable HIGH/CRITICAL CVE remains.
 
 ## One-time GitHub configuration
 
